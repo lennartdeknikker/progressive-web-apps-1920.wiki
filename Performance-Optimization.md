@@ -68,7 +68,7 @@ The part above renders the dynamic pages. One API call on the server obtains all
 ### Minification
 After rendering all the necessary pages, a second script in the build folder called `minify.js` will run to minify all the resources. This will not only be done for the `.html` files, but also for all `.js` and `.css` files in the `assets` folder. I do this using streams which optimizes the memory needed during the build process. 
 
-Zoals je hieronder ziet, gaat de laadtijd na minificatie 
+As you can see below, after minification these css files are almost half the size and load almost twice as fast. For small css files like these, the results are so small that it won't be noticed, but it's nice to know it has an effect.
 ![results without minification](https://github.com/lennartdeknikker/progressive-web-apps-1920/blob/master/wiki-resources/audits/minification/without%20min.png)
 
 ![results after minification](https://github.com/lennartdeknikker/progressive-web-apps-1920/blob/master/wiki-resources/audits/minification/min.png)
@@ -76,19 +76,22 @@ Zoals je hieronder ziet, gaat de laadtijd na minificatie
 ### Caching
 Another way, performance was improved is by caching all recurring elements of the application. Those are the header, footer and navigation for example. These will be part of all pages and will be loaded really fast after First View. When a launch is viewed, only the data for that specific launch is saved in cache storage, so on Repeat View it will show right away.
 
+Below you see the difference when caching strategies are applied. As you can see this makes a huge difference in perceived load speed and it makes most of the content available offline as well.
+
+![results without caching](https://github.com/lennartdeknikker/progressive-web-apps-1920/blob/master/wiki-resources/audits/caching/without%20caching.png)
+
+![results with caching](https://github.com/lennartdeknikker/progressive-web-apps-1920/blob/master/wiki-resources/audits/caching/with%20caching.png)
+
+
 ### Compression
 Lastly, I wanted to `gzip` all files before sending those to the client. After some experimenting, I found out Netlify, where this application is hosted, does all that for me. All static files served from their servers are gzipped automatically as you can see below.
+
 ![gzip](https://github.com/lennartdeknikker/progressive-web-apps-1920/blob/master/wiki-resources/audits/gzip.png)
  
 ## Conclusion
+Not all optimizations had a huge effect, but it's nice to know what can be accomplished using these techniques. Rule of thumb for these optimizations is of course that the bigger your application gets, the bigger the results will be. That's what makes these experiments worth your while.
 
-Runtime performance, Time To Interaction, en Time to first byte
-
-- perceived load speed
-- load responsiveness
-- runtime responsiveness
-- visual stability
-- smoothness
+For this application, the resources are quite small though. Even when throttled down, except for caching, there's not that much change in performance after applying the other techniques. Using a service worker, I think much more can be accomplished than I did in this project. There's a lot of other strategies to try out, but even for this project, this small addition in code changed a lot for the perceived loading speed.
 
 ## Resources
 1. https://www.webpagetest.org/
