@@ -19,6 +19,8 @@ Below I will explain all steps I took to improve the overall performance. I will
 ### SSG
 The step that achieved most results is writing a script that statically generates all pages. This improves the performance because there's no need to do any more API calls after the build scripts have run. For users of this application, it's only necessary to obtain the html pages from the server the application is hosted on. All content is already rendered within these pages.
 
+![ssg results](https://github.com/lennartdeknikker/progressive-web-apps-1920/blob/master/wiki-resources/audits/ssg/document%20load%20time.png)
+
 #### Static pages
 The application as of now exists of two main pages, respectively showing upcoming as well as past launches. These two pages are first rendered when running the build scripts. The data for the launches is obtained from the SpaceX API and then distributed into tiles on both those pages. It checks what pages are in the pages folder. If there's any data necessary for a certain page, this can be defined in a script in the `data` folder.
 
@@ -65,6 +67,11 @@ The part above renders the dynamic pages. One API call on the server obtains all
 
 ### Minification
 After rendering all the necessary pages, a second script in the build folder called `minify.js` will run to minify all the resources. This will not only be done for the `.html` files, but also for all `.js` and `.css` files in the `assets` folder. I do this using streams which optimizes the memory needed during the build process. 
+
+Zoals je hieronder ziet, gaat de laadtijd na minificatie 
+![results without minification](https://github.com/lennartdeknikker/progressive-web-apps-1920/blob/master/wiki-resources/audits/minification/without%20min.png)
+
+![results after minification](https://github.com/lennartdeknikker/progressive-web-apps-1920/blob/master/wiki-resources/audits/minification/min.png)
 
 ### Caching
 Another way, performance was improved is by caching all recurring elements of the application. Those are the header, footer and navigation for example. These will be part of all pages and will be loaded really fast after First View. When a launch is viewed, only the data for that specific launch is saved in cache storage, so on Repeat View it will show right away.
