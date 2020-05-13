@@ -5,6 +5,10 @@ To improve performance and perceived performance, I applied multiple techniques.
 ### [Webpagetest](https://www.webpagetest.org/)
 This tool is used to run a speed test for any website. The website also provides more information on ways to achieve better results. [(1)](https://www.webpagetest.org/)
 
+Below you can see the final performance results:
+![webpagetest results](https://github.com/lennartdeknikker/progressive-web-apps-1920/blob/master/wiki-resources/audits/webpagetest-results.png)
+![webpagetest results](https://github.com/lennartdeknikker/progressive-web-apps-1920/blob/master/wiki-resources/audits/webpagetest-waterfall.png)
+
 ### [Lighthouse](https://developers.google.com/web/tools/lighthouse)
 > Lighthouse is an open-source, automated tool for improving the quality of web pages. You can run it against any web page, public or requiring authentication. It has audits for performance, accessibility, progressive web apps, SEO and more.
 
@@ -14,8 +18,17 @@ As stated in the documentation [(2)](https://developers.google.com/web/tools/lig
 
 For a better view on what improvements are necessary, I throttled down the connection during these lighthouse tests. That's necessary, because it's hard to see what can improve for small applications, since on most internet connections these are fast anyway.
 
+Below you can see the current test results:
+![lighthouse results](https://github.com/lennartdeknikker/progressive-web-apps-1920/blob/master/wiki-resources/audits/lighthouse.png)
+
+
 ## Application
 Below I will explain all steps I took to improve the overall performance. I will explain what it is, why I did it and the results it achieved.
+
+This image shows the overview from the network tab in dev tools. It shows image frames that show what's loaded when and the waterfall view for all resources.
+
+![waterfall](https://github.com/lennartdeknikker/progressive-web-apps-1920/blob/master/wiki-resources/audits/performance.png)
+
 ### SSG
 The step that achieved most results is writing a script that statically generates all pages. This improves the performance because there's no need to do any more API calls after the build scripts have run. For users of this application, it's only necessary to obtain the html pages from the server the application is hosted on. All content is already rendered within these pages.
 
