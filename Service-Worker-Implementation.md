@@ -22,7 +22,7 @@ When a user then clicks on a launch to view it's details, the data for that spec
 When a user is not online, I want to remove or grey out the launches that are not in cache. 
 I also want to show a message that tells the user he needs to go online to view all launches.
 
-### Application
+## Application
 This part of my code below, makes sure that every time a fetch request is fired, the application first checks if the necessary elements are in storage. If that's the case, it immediately loads those elements from there. Otherwise, it will fetch those and add them to the storage for next time.
 ```js
 self.addEventListener('fetch', function(event) {
@@ -39,6 +39,6 @@ self.addEventListener('fetch', function(event) {
 })
 ```
 
-### Resources
+## Resources
 1. https://developers.google.com/web/fundamentals/instant-and-offline/offline-cookbook
 2. https://serviceworke.rs/strategy-network-or-cache.html
